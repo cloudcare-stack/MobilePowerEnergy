@@ -28,7 +28,7 @@ class A3:
         #Equation: The sum of Energy is weight multiply a_# from 1 to 4
         #The name Energy of a Series becomes its new index/column 
         df["Energy"] = (
-            w1 + df["CPU_Usage_Percent"]
+            w1 * df["CPU_Usage_Percent"]
             + w2 * df["Memory_Usage_MB"]
             + w3 * df["Network_Activity_KB"]
             + w4 * df["Disk_IO_MB"]
@@ -80,7 +80,7 @@ class A3:
         df = self.data.copy()
 
         df["Energy"] = (
-            w1 + df["CPU_Usage_Percent"]
+            w1 * df["CPU_Usage_Percent"]
             + w2 * df["Memory_Usage_MB"]
             + w3 * df["Network_Activity_KB"]
             + w4 * df["Disk_IO_MB"]
