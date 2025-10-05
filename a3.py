@@ -9,7 +9,7 @@ class A3:
 
     # open CSV file and store it for later use in a class-level variable
     def read_dataset(self):
-        self.data = pd.read_cvs("dataset.csv")
+        self.data = pd.read_csv("dataset.csv")
 
     #print(pd.__version__) check if pandas installed
 
@@ -21,6 +21,8 @@ class A3:
 
         #DataFrame.copy from pandas makes a copy of this object's indices and data
         df = self.data.copy()
+
+        #print(df.columns)
 
         #Compute: Energy = w1 * CPU + w2 * Memory + w3 * Network + w4 * Disk
         #Equation: The sum of Energy is weight multiply a_# from 1 to 4
@@ -40,11 +42,13 @@ class A3:
         return (avg_energy, max_app, min_app)
     
     
-    def calculate_energy_sensitivities(self, weights):
+    def calculate_energy_sensitivites(self, weights):
         
         w1, w2, w3, w4 = weights
 
-        df = self.data.copy
+        df = self.data.copy()
+
+        #print(df.columns)
 
         #Make new indices/columns for the total of weight multiply a_#
         df["CPU"] = w1 * df["CPU_Usage_Percent"]
